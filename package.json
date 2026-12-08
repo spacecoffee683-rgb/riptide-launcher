@@ -1,0 +1,35 @@
+{
+  "name": "riptide-launcher",
+  "productName": "Riptide",
+  "version": "0.4.3",
+  "description": "激流启动器 · Riptide — 现代化 Minecraft Java 版第三方启动器",
+  "main": "dist/main/index.js",
+  "author": "Riptide",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc --noEmit",
+    "icon": "node scripts/make-icon.mjs",
+    "dist": "npm run build && node scripts/package.mjs"
+  },
+  "dependencies": {
+    "framer-motion": "^12.23.0",
+    "lucide-react": "^0.545.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zustand": "^5.0.8"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.0",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "electron": "45.3.3",
+    "esbuild": "^0.25.10",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.0"
+  }
+}

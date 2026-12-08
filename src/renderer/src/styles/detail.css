@@ -1,0 +1,217 @@
+/* ===== 实例详情页 ===== */
+.detail-page {
+  gap: 14px;
+}
+.detail-hero {
+  display: flex;
+  gap: 20px;
+  padding: 22px 24px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.detail-hero::before {
+  content: '';
+  position: absolute;
+  inset: -40% -10% auto auto;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 68%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+.detail-cover {
+  width: 116px;
+  height: 116px;
+  flex: none;
+  border-radius: 22px;
+  background: linear-gradient(135deg, hsl(var(--hue) 72% 44%), hsl(calc(var(--hue) + 46) 66% 30%));
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  z-index: 1;
+}
+.detail-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.detail-head {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 1;
+}
+.detail-title {
+  font-size: 28px;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1.1;
+  word-break: break-word;
+}
+.detail-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.detail-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.detail-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: var(--panel-3);
+  border: 1px solid var(--stroke);
+}
+.detail-stat span {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.detail-stat small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* 更新日志 */
+.changelog {
+  max-height: 760px;
+  overflow: auto;
+}
+.changelog-summary {
+  margin: 6px 0 16px;
+  padding: 14px 16px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--text);
+}
+.changelog-section {
+  padding: 14px 0;
+  border-top: 1px dashed var(--stroke);
+}
+.changelog-section h3 {
+  font-size: 14.5px;
+  font-weight: 750;
+  margin: 0 0 8px;
+  color: color-mix(in srgb, var(--accent) 75%, var(--text));
+}
+.changelog-section p {
+  margin: 6px 0;
+  font-size: 12.8px;
+  line-height: 1.75;
+  color: var(--dim);
+  white-space: pre-wrap;
+}
+.changelog-section ul {
+  margin: 6px 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.changelog-section li {
+  font-size: 12.6px;
+  line-height: 1.7;
+  color: var(--dim);
+}
+
+/* 文件 */
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 420px;
+  overflow: auto;
+}
+.file-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  color: var(--dim);
+  text-align: left;
+  transition: background 0.16s, color 0.16s;
+}
+.file-row:hover {
+  background: rgba(255, 255, 255, 0.055);
+  color: var(--text);
+}
+
+/* 截图 */
+.shot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+}
+.shot-item {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--stroke);
+  background: rgba(0, 0, 0, 0.3);
+  cursor: zoom-in;
+  padding: 0;
+}
+.shot-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+.shot-item:hover img {
+  transform: scale(1.05);
+}
+.shot-item span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 14px 8px 6px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.85);
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.shot-preview {
+  max-width: min(1100px, 94vw);
+  max-height: 92vh;
+  padding: 12px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--bg-1) 90%, transparent);
+  border: 1px solid var(--stroke-strong);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+}
+.shot-preview img {
+  max-width: 100%;
+  max-height: 80vh;
+  border-radius: 10px;
+  display: block;
+}

@@ -1,0 +1,246 @@
+/* ===== 基础变量与重置 ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --accent: #4cc9f0;
+  --accent-2: #7c5cff;
+  --bg-0: #06090e;
+  --bg-1: #0b111a;
+  --panel: rgba(17, 24, 36, 0.72);
+  --panel-2: rgba(24, 33, 47, 0.78);
+  --panel-3: rgba(255, 255, 255, 0.045);
+  --stroke: rgba(255, 255, 255, 0.075);
+  --stroke-strong: rgba(255, 255, 255, 0.16);
+  --text: #e9eef7;
+  --dim: #93a3b8;
+  --muted: #67788f;
+  --danger: #ff7b7b;
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --radius: 20px;
+  --radius-sm: 13px;
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+  --font: 'Segoe UI Variable Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace;
+}
+
+[data-theme='light'] {
+  --bg-0: #e8eef7;
+  --bg-1: #f6f9fd;
+  --panel: rgba(255, 255, 255, 0.74);
+  --panel-2: rgba(255, 255, 255, 0.86);
+  --panel-3: rgba(15, 23, 42, 0.035);
+  --stroke: rgba(15, 23, 42, 0.08);
+  --stroke-strong: rgba(15, 23, 42, 0.18);
+  --text: #101a2b;
+  --dim: #55657c;
+  --muted: #7d8ca1;
+  --shadow: 0 20px 50px rgba(23, 42, 71, 0.16);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg-0);
+  color: var(--text);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(140, 160, 190, 0.22);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(150, 175, 205, 0.4);
+  background-clip: padding-box;
+}
+
+/* ===== 背景层 ===== */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--bg-0);
+  pointer-events: none;
+}
+
+.bg-image {
+  position: absolute;
+  inset: -6%;
+  background-size: cover;
+  background-position: center;
+  filter: blur(var(--bg-blur, 24px)) saturate(130%);
+  opacity: 0.6;
+  transform: scale(1.06);
+}
+
+.bg-grad {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(1100px 620px at 12% -12%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 62%),
+    radial-gradient(900px 700px at 102% -6%, color-mix(in srgb, var(--accent-2) 26%, transparent), transparent 58%),
+    radial-gradient(900px 600px at 55% 118%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%),
+    linear-gradient(180deg, rgba(4, 7, 12, 0.32), rgba(4, 7, 12, 0.82));
+}
+
+[data-theme='light'] .bg-grad {
+  background:
+    radial-gradient(1000px 600px at 10% -10%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 62%),
+    radial-gradient(900px 700px at 100% 0%, color-mix(in srgb, var(--accent-2) 26%, transparent), transparent 58%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(240, 246, 255, 0.75));
+}
+
+.bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+  animation: blob-drift 26s ease-in-out infinite alternate;
+}
+.bg-blob.b1 {
+  width: 44vw;
+  height: 44vw;
+  left: -10vw;
+  top: -14vw;
+  background: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.bg-blob.b2 {
+  width: 38vw;
+  height: 38vw;
+  right: -8vw;
+  top: 12vh;
+  background: color-mix(in srgb, var(--accent-2) 50%, transparent);
+  animation-delay: -8s;
+}
+.bg-blob.b3 {
+  width: 30vw;
+  height: 30vw;
+  left: 38vw;
+  bottom: -16vw;
+  background: color-mix(in srgb, var(--accent) 30%, var(--accent-2) 30%);
+  animation-delay: -14s;
+}
+[data-theme='light'] .bg-blob {
+  opacity: 0.36;
+}
+
+@keyframes blob-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(4vw, 5vh, 0) scale(1.14);
+  }
+}
+
+.reduced-motion .bg-blob,
+.reduced-motion * {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.08s !important;
+}
+
+/* ===== 通用工具 ===== */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.spacer {
+  flex: 1;
+}
+.dim {
+  color: var(--dim);
+}
+.muted {
+  color: var(--muted);
+}
+.mono {
+  font-family: var(--mono);
+}
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.gradient-text {
+  background: linear-gradient(100deg, var(--accent), color-mix(in srgb, var(--accent-2) 85%, white 15%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.fade-up {
+  animation: fade-up 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin {
+  animation: spin 0.9s linear infinite;
+}
