@@ -1,6 +1,6 @@
 # Riptide · 激流启动器
 
-一款现代化、开源的 Minecraft Java 版第三方启动器。功能布局参考 **PCL2（Plain Craft Launcher 2）** 的使用习惯，视觉与交互参考 **美西螈启动器（Axolotl Launcher）**。前身是 Tide Launcher（潮汐启动器），从 v0.3 起更名为 **Riptide**。
+一款现代化、开源的 Minecraft Java 版第三方启动器。功能布局与交互参考 **PCL2（Plain Craft Launcher 2）**，视觉风格参考 **美西螈启动器（Axolotl Launcher）**。
 
 > 当前版本 **0.4.3**｜技术栈：Electron + React 19 + TypeScript + Vite。主进程负责下载、校验、Java、进程与实例管理，渲染进程只通过类型安全的 IPC 调用。
 
@@ -96,13 +96,13 @@ npm run dist         # 打包免安装 Windows 应用（release/）
 
 ```powershell
 # PowerShell（Windows）
-$env:TIDE_MS_CLIENT_ID='你的 Azure 应用（公共客户端）ID'
+$env:RIPTIDE_MS_CLIENT_ID='你的 Azure 应用（公共客户端）ID'
 npm run dist
 ```
 
 ```bash
 # bash
-TIDE_MS_CLIENT_ID='你的 Azure 应用（公共客户端）ID' npm run dist
+RIPTIDE_MS_CLIENT_ID='你的 Azure 应用（公共客户端）ID' npm run dist
 ```
 
 注入后，发行版会默认使用该 ID，账号页显示「已内置客户端 ID」，用户无需再注册 Azure 应用；仍可在设置里填写自己的 ID 覆盖。`npm run dev` 同样读取该环境变量。
@@ -112,11 +112,9 @@ TIDE_MS_CLIENT_ID='你的 Azure 应用（公共客户端）ID' npm run dist
 - `release/Riptide-win32-x64/Riptide.exe`（免安装）
 - `release/Riptide-0.4.3-win64.zip`（分发包）
 
-> 构建时注入 Client ID 的环境变量仍沿用 `TIDE_MS_CLIENT_ID`，避免破坏已有脚本。
-
 > 若环境中设置了 `ELECTRON_RUN_AS_NODE=1`（部分 IDE / Agent 会设置），Electron 会以 Node 模式运行并报 `setAppUserModelId` 错误，运行前请清除该变量。
 
-数据目录：`%APPDATA%\Riptide`（配置、实例、日志、JRE、整合包缓存）。从旧版升级时，`%APPDATA%\TideLauncher` 会在首次启动时自动重命名迁移，存档、账号与配置不会丢。
+数据目录：`%APPDATA%\Riptide`（配置、实例、日志、JRE、整合包缓存）。从旧版本升级时，旧数据目录会在首次启动时自动迁移，存档、账号与配置不会丢。
 
 ## 目录结构
 
@@ -136,7 +134,7 @@ src/
 
 - 微软登录支持两种方式：
   - **网页登录**：使用内置的公开社区客户端 ID，在启动器窗口内打开微软官方登录页，无需注册 Azure；它借用了公开应用身份，微软条款不保证允许，存在被限制的风险，请自行判断。
-  - **设备代码**：填写自己的 Azure 公共客户端 ID，或用 `TIDE_MS_CLIENT_ID` 在构建时内置（开源仓库不内置任何第三方 ID）。
+  - **设备代码**：填写自己的 Azure 公共客户端 ID，或用 `RIPTIDE_MS_CLIENT_ID` 在构建时内置（开源仓库不内置任何第三方 ID）。
 - CurseForge **整合包**暂未支持一键安装（仅支持 Modrinth `.mrpack`）；单个模组/资源包/光影可直接安装。
 - 「发现」页的 Wiki、NameMC 等站点在系统浏览器中打开，需要网络。
 - 本项目仅供学习与技术演示，使用前请确保拥有正版 Minecraft。

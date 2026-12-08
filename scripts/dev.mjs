@@ -48,7 +48,7 @@ const mainCtx = await context({
   logLevel: 'warning',
   define: {
     'process.env.NODE_ENV': JSON.stringify('development'),
-    'process.env.TIDE_MS_CLIENT_ID': JSON.stringify(process.env.TIDE_MS_CLIENT_ID ?? ''),
+    'process.env.RIPTIDE_MS_CLIENT_ID': JSON.stringify(process.env.RIPTIDE_MS_CLIENT_ID ?? ''),
   },
   plugins: [
     {

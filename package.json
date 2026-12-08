@@ -2,7 +2,7 @@
   "name": "riptide-launcher",
   "productName": "Riptide",
   "version": "0.4.3",
-  "description": "激流启动器 · Riptide — 现代化 Minecraft Java 版第三方启动器",
+  "description": "激流启动器 · Riptide — 参考 PCL2 与美西螈启动器的现代化 Minecraft Java 版第三方启动器",
   "main": "dist/main/index.js",
   "author": "Riptide",
   "license": "MIT",

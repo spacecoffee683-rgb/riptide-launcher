@@ -593,7 +593,7 @@ export function SettingsPage() {
                   hint={
                     build.msClientIdBuiltIn
                       ? `留空使用构建时内置的客户端 ID（尾号 ${build.msClientIdTail}）；填写自己的 Azure 公共客户端 ID 可覆盖。设备代码登录不需要客户端密钥。`
-                      : '当前构建未内置客户端 ID：请在 Azure 注册公共客户端应用后填入，或使用带内置 ID 的构建版本（TIDE_MS_CLIENT_ID）。'
+                      : '当前构建未内置客户端 ID：请在 Azure 注册公共客户端应用后填入，或使用带内置 ID 的构建版本（RIPTIDE_MS_CLIENT_ID）。'
                   }
                 >
                   <input

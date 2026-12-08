@@ -20,8 +20,8 @@ const common = {
   legalComments: 'none',
   define: {
     'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV ?? 'production'),
-    // 构建时注入微软登录 Client ID，例如：TIDE_MS_CLIENT_ID=xxx npm run build
-    'process.env.TIDE_MS_CLIENT_ID': JSON.stringify(process.env.TIDE_MS_CLIENT_ID ?? ''),
+    // 构建时注入微软登录 Client ID，例如：RIPTIDE_MS_CLIENT_ID=xxx npm run build
+    'process.env.RIPTIDE_MS_CLIENT_ID': JSON.stringify(process.env.RIPTIDE_MS_CLIENT_ID ?? ''),
   },
 }
 
